@@ -2,18 +2,18 @@
 支持设备：运行了 Android 4.0 以及以上系统的 Android 设备
 接入方式：下载aar， 下载地址：
 #### 步骤1：添加 SDK 到工程中
+```
 repositories {
-          flatDir { dirs 'libs' }
+   flatDir { dirs 'libs' }
 }
 dependencies {
-         implementation (name:'YdAdSdk-1.0.0', ext:'aar')
+   implementation (name:'YdAdSdk-1.0.0', ext:'aar')
 } 
-
+```
 #### 步骤2: 文件兼容
 
-如果您打包 App 时的 targetSdkVersion >= 24
-为了让 SDK 能够正常下载、安装 App 类广告，必须按照下面的步骤做兼容性处理。
-在 AndroidManifest.xml 中的 Application 标签中添加 provider 标签
+如果您打包 App 时的 targetSdkVersion >= 24为了让 SDK 能够正常下载、安装 App 类广告，必须按照下面的步骤做兼容性处理。在 AndroidManifest.xml 中的 Application 标签中添加 provider 标签
+```
 <provider
  android:name="com.yd.sdk.common.install.YdFileProvider"
  android:authorities="${applicationId}.YdFileProvider"
@@ -22,21 +22,24 @@ dependencies {
  <meta-data
  android:name="android.support.FILE_PROVIDER_PATHS"
  android:resource="@xml/file_paths" />
+```
 需要注意的是 provider 的 authorities 值为 ${applicationId}.YdFileProvider，对于每一个开发者而言，这个值都是不同的，${applicationId} 在代码中和 Context.getPackageName() 值相等，是应用的唯一 id。
 
 #### 步骤3: 初始化
 请在您的的 Application 类的 onCreate() 回调中调用如下方法初始化 SDK。
-注意：如果需要在多个进程拉取广告，每个进程都需要初始化 SDK。
+##### 注意：如果需要在多个进程拉取广告，每个进程都需要初始化 SDK。
+```
 YdAdConfig builder = new YdAdConfig.Builder()
         .setDebugEnabled(true)
         .setAppId("您在开发者平台的APPID")
         .build();
 YdAdSdk.init(getApplicationContext(), builder);
+```
 ### 开屏：
 #### 开屏广告简介
 开屏广告以App启动作为曝光时机，提供5s的可感知广告展示。用户可以点击广告跳转到目标页面；或者点击右上角的“跳过”按钮，跳转到app内容首页。
-适用场景：开屏广告会在您的应用开启时加载，拥有固定展示时间（一般为5秒），展示完毕后自动关闭并进入您的应用主界面。
-![](http://ydwiki.yidian-inc.com/download/attachments/99479508/广告-全屏@3x.jpg?version=1&modificationDate=1672898777000&api=v2)
+##### 适用场景：开屏广告会在您的应用开启时加载，拥有固定展示时间（一般为5秒），展示完毕后自动关闭并进入您的应用主界面。
+![开屏](https://si1.go2yd.com/get-image/16vHXRzDghz)
 #### 主要 API
 #### SplashAd
 #### ads.splash.SplashAd
@@ -181,7 +184,10 @@ public class SplashAdActivity extends AppCompatActivity implements SplashAdListe
 #### 信息流广告简介
 信息流广告包括图文和视频的多种样式，都可通过接入文档进行广告接入
 #### 分类
-上文下图（图文/视频）;上图下文（图文/视频）;浮层标题在上（图文/视频）;浮层标题在下（图文/视频）
+#### 上文下图（图文/视频）;上图下文（图文/视频）;浮层标题在上（图文/视频）;浮层标题在下（图文/视频）;左文右图;组图
+![大图上文下图](https://si1.go2yd.com/get-image/16vIUId6FOO) ![大图上图下文](https://si1.go2yd.com/get-image/16vIQawGTcr) 
+![大图浮层](https://si1.go2yd.com/get-image/16vI9cJBoHP) ![大图浮层下](https://si1.go2yd.com/get-image/16vIO1CoZb0) 
+![小图左文右图](https://si1.go2yd.com/get-image/16vIXqPG2KU) ![组图](https://si1.go2yd.com/get-image/16vIeWlQf8D) 
 #### 主要 API
 #### NativeExpressAd
 方法名 | 方法介绍
